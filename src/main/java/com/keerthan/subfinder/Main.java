@@ -18,8 +18,11 @@ public class Main {
                         .map(Main::parse)
                         .collect(Collectors.groupingBy(Transaction::description));
 
-        groups.forEach((merchant, payments) ->
-                System.out.println(merchant + ": " + payments.size()));
+        groups.forEach((merchant, payments) -> {
+            if (payments.size() > 1) {
+                System.out.println(merchant + ": " + payments.size() + " payments");
+            }
+        });
     }
 
     static Transaction parse(String line) {
