@@ -5,14 +5,21 @@ import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class Main {
     public static void main(String[] args) throws IOException {
-        Files.readAllLines(Path.of("data/sample.csv")).stream()
-                .skip(1)                          // skip the header row
-                .filter(line -> !line.isBlank())  // ignore empty lines
-                .map(Main::parse)                 // text -> Transaction
-                .forEach(System.out::println);    // print each one
+        Map<String, List<Transaction>> groups =
+                Files.readAllLines(Path.of("data/sample.csv")).stream()
+                        .skip(1)
+                        .filter(line -> !line.isBlank())
+                        .map(Main::parse)
+                        .collect(Collectors.groupingBy(Transaction::description));
+
+        groups.forEach((merchant, payments) ->
+                System.out.println(merchant + ": " + payments.size()));
     }
 
     static Transaction parse(String line) {
