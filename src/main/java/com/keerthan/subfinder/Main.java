@@ -20,7 +20,11 @@ public class Main {
 
         groups.forEach((merchant, payments) -> {
             if (payments.size() > 1) {
-                System.out.println(merchant + ": " + payments.size() + " payments");
+                BigDecimal total = payments.stream()
+                        .map(Transaction::amount)
+                        .reduce(BigDecimal.ZERO, BigDecimal::add);
+                System.out.println(merchant + ": " + payments.size()
+                        + " payments, total Rs " + total);
             }
         });
     }
