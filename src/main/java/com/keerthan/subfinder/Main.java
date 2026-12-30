@@ -8,6 +8,8 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.time.temporal.ChronoUnit;
+import java.util.Comparator;
 
 public class Main {
     public static void main(String[] args) throws IOException {
@@ -20,11 +22,25 @@ public class Main {
 
         groups.forEach((merchant, payments) -> {
             if (payments.size() > 1) {
-                BigDecimal total = payments.stream()
-                        .map(Transaction::amount)
-                        .reduce(BigDecimal.ZERO, BigDecimal::add);
-                System.out.println(merchant + ": " + payments.size()
-                        + " payments, total Rs " + total);
+                payments.sort(Comparator.comparing(Transaction::date));
+
+                boolean monthly = true;
+                for (int i = 1; i < payments.size(); i++) {
+                    long gap = ChronoUnit.DAYS.between(
+                            payments.get(i - 1).date(),
+                            payments.get(i).date());
+                    if (gap < 27 || gap > 33) {
+                        monthly = false;
+                    }
+                }
+
+                if (monthly) {
+                    BigDecimal total = payments.stream()
+                            .map(Transaction::amount)
+                            .reduce(BigDecimal.ZERO, BigDecimal::add);
+                    System.out.println(merchant + ": monthly, " + payments.size()
+                            + " payments, total Rs " + total);
+                }
             }
         });
     }
