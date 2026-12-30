@@ -40,6 +40,11 @@ public class Main {
                             .reduce(BigDecimal.ZERO, BigDecimal::add);
                     System.out.println(merchant + ": monthly, " + payments.size()
                             + " payments, total Rs " + total);
+                    BigDecimal first = payments.get(0).amount();
+                    BigDecimal latest = payments.get(payments.size() - 1).amount();
+                    if (latest.compareTo(first) > 0) {
+                        System.out.println("  Price went up: Rs " + first + " -> Rs " + latest);
+                    }
                 }
             }
         });
