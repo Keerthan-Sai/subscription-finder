@@ -1,15 +1,24 @@
 # Subscription Finder
 
-A Java tool that will find recurring charges in bank statements.
+A Java tool that finds monthly subscriptions in a list of transactions and flags price rises.
 
 ## Why
-Small automatic payments are easy to forget. This tool aims to spot them.
+Small recurring payments are easy to forget.
 
-## Current progress
-- [x] Read transactions from a CSV file
-- [ ] Detect recurring charges and price rises
-- [ ] Save data and add a web API
-- [ ] Let an AI assistant query it (MCP)
+## Features
+- Groups payments by merchant
+- Detects monthly charges (gaps of 27 to 33 days)
+- Shows the total spent on each
+- Flags when the latest price is higher than the first
+
+## Sample output
+```
+UPI-SPOTIFY: monthly, 3 payments, total Rs 627
+  Price went up: Rs 199 -> Rs 229
+```
+
+## Limitations
+Works only with the simple CSV format in `data/sample.csv`. Real bank statements are not supported yet.
 
 ## Tech
 Java 25, Maven
